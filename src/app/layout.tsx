@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/auth/AuthProvider";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
@@ -12,10 +12,17 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
+// Judul besar dan sedang (h1-h3) memakai Playfair Display SemiBold 600.
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: "600",
+  variable: "--font-playfair",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://konsultan-ai.com"),
-  title: "KonsultanAI - Asisten Hukum AI Pertama di Indonesia",
-  description: "Dapatkan analisis kasus, rekomendasi pasal, dan template dokumen hukum secara instan dan cerdas dengan KonsultanAI. Solusi legal yang cepat, tepat, dan terjangkau untuk seluruh masyarakat Indonesia.",
+  title: "KonsultanAI - Layanan Legal Admin & Asisten Hukum AI",
+  description: "Tim legal admin mengurus pendirian badan usaha, izin OSS, sampai dokumen ekspor-impor dan kelayakan gudang. Punya pertanyaan hukum sehari-hari? Tanyakan dulu ke asisten AI KonsultanAI.",
   keywords: ["Konsultan AI", "KonsultanAI", "AI Legal Assistant", "Konsultasi Hukum AI", "Hukum Indonesia", "Pengacara AI", "Konsultan Hukum Cerdas", "Bantuan Hukum Online"],
   authors: [{ name: "KonsultanAI Team" }],
   creator: "KonsultanAI",
@@ -24,8 +31,8 @@ export const metadata: Metadata = {
     canonical: "./",
   },
   openGraph: {
-    title: "KonsultanAI - Asisten Hukum AI Pertama di Indonesia",
-    description: "Dapatkan analisis kasus, rekomendasi pasal, dan template dokumen hukum secara instan dan cerdas dengan KonsultanAI.",
+    title: "KonsultanAI - Layanan Legal Admin & Asisten Hukum AI",
+    description: "Pendirian badan usaha, izin OSS, dokumen ekspor-impor, dan asisten AI untuk pertanyaan hukum sehari-hari.",
     url: "https://konsultan-ai.com",
     siteName: "KonsultanAI",
     images: [
@@ -40,8 +47,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KonsultanAI - Asisten Hukum AI Pertama di Indonesia",
-    description: "Dapatkan analisis kasus dan rekomendasi pasal secara instan dan cerdas dengan KonsultanAI.",
+    title: "KonsultanAI - Layanan Legal Admin & Asisten Hukum AI",
+    description: "Pendirian badan usaha, izin OSS, dokumen ekspor-impor, dan asisten AI untuk pertanyaan hukum sehari-hari.",
     images: ["https://konsultan-ai.com/icon.png"],
   },
   robots: {
@@ -65,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${poppins.variable} h-full antialiased`}
+      className={`${poppins.variable} ${playfair.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
