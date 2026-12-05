@@ -34,8 +34,8 @@ export default function PricingSection() {
     <section id="harga" className="py-24 relative z-10">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl md:text-4xl font-bold mb-4 text-putih">Pilih Paket <span className="text-gold">Sesuai Kebutuhan</span></h2>
-          <p className="text-putih/60 text-sm md:text-base mb-8">Mulai dari gratis hingga paket profesional untuk analisis tanpa batas.</p>
+          <h2 className="text-2xl md:text-4xl font-bold mb-4 text-putih">Paket <span className="text-gold">Asisten Hukum AI</span></h2>
+          <p className="text-putih/60 text-sm md:text-base mb-8">Untuk tanya jawab hukum dengan AI. Biaya layanan legal admin dihitung terpisah sesuai berkas Anda.</p>
           
           {/* Billing Toggle */}
           <div className="flex items-center justify-center gap-4">
@@ -168,7 +168,7 @@ export default function PricingSection() {
                   {plan.cta}
                 </button>
               ) : (
-                <Link href={plan.name === "Enterprise" ? "mailto:muhammadnuril155@gmail.com?subject=Tertarik%20Paket%20Enterprise%20KonsultanAI" : "/intake"} className="mt-auto">
+                <Link href={plan.name === "Enterprise" ? "mailto:muhammadnuril155@gmail.com?subject=Tertarik%20Paket%20Enterprise%20KonsultanAI" : "/konsultasi"} className="mt-auto">
                   <button className={`w-full py-3 rounded-xl font-bold transition-all ${plan.highlight
                       ? "bg-gold text-navy hover:bg-gold-light"
                       : "bg-navy-light text-putih border border-putih/20 hover:bg-putih/10"

@@ -7,6 +7,14 @@ import { ChevronDown } from "lucide-react";
 export default function FAQSection() {
   const faqs = [
     {
+      q: "Apa bedanya layanan legal admin dengan advokat?",
+      a: "Legal admin mengurus dokumen dan perizinan, misalnya pendirian PT, NIB, merek, izin impor, dan kelayakan gudang. Pendampingan perkara di kepolisian atau pengadilan hanya bisa dilakukan advokat (UU No. 18 Tahun 2003). Untuk itu, Anda bisa mencari advokat di menu Cari Advokat."
+    },
+    {
+      q: "Berapa biaya layanan legal admin?",
+      a: "Biaya dihitung setelah admin memeriksa kebutuhan dan dokumen yang sudah Anda miliki, karena tiap usaha berbeda syaratnya. Hubungi admin lewat chat untuk mendapatkan rincian biaya sebelum berkas diproses."
+    },
+    {
       q: "Apakah AI ini bisa menggantikan pengacara asli?",
       a: "Tidak. Aplikasi ini bukan pengganti pengacara profesional. Semua hasil AI hanya berupa edukasi dan rekomendasi awal berdasarkan data yang diberikan pengguna untuk membantu pemahaman hukum."
     },

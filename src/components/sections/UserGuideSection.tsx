@@ -1,40 +1,40 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Scale, GraduationCap, ArrowRight } from "lucide-react";
+import { Briefcase, Scale, Ship, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function UserGuideSection() {
   const guides = [
     {
-      title: "Pemilik UMKM / Bisnis?",
-      desc: "Butuh kontrak kerja, perjanjian sewa, atau ingin review dokumen dengan cepat? LegalKita adalah asisten legal cerdas Anda.",
+      title: "Mau Bikin atau Urus Izin Usaha?",
+      desc: "Pendirian PT dan CV, NIB dan KBLI, sertifikat halal, BPOM, sampai pendaftaran merek. Tim legal admin kami yang mengerjakan berkasnya.",
       icon: <Briefcase className="w-5 h-5 md:w-6 md:h-6" />,
-      href: "/legalkita",
-      cta: "Coba LegalKita",
+      href: "/#layanan",
+      cta: "Lihat Layanan Legal Admin",
+    },
+    {
+      title: "Usaha Ekspor-Impor?",
+      desc: "Registrasi kepabeanan, persetujuan impor dan pertek, sampai persiapan kelayakan gudang sebelum inspeksi kementerian.",
+      icon: <Ship className="w-5 h-5 md:w-6 md:h-6" />,
+      href: "/#ekspor-impor",
+      cta: "Lihat Layanan Ekspor-Impor",
     },
     {
       title: "Punya Masalah Hukum?",
-      desc: "Menghadapi sengketa, penipuan, atau masalah perdata lainnya? Ceritakan kronologinya, AI akan berikan analisis & rekomendasi pasal.",
+      desc: "Sengketa, penipuan, gaji ditahan, atau masalah sehari-hari lainnya? Ceritakan ke asisten AI, lalu cari advokat di KonsultanAI bila perlu pendampingan.",
       icon: <Scale className="w-5 h-5 md:w-6 md:h-6" />,
-      href: "/intake",
-      cta: "Konsultasi AI Sekarang",
-    },
-    {
-      title: "Ingin Tambah Wawasan?",
-      desc: "Akses pustaka materi hukum, studi kasus, dan panduan lengkap dari para ahli untuk membekali pengetahuan legal Anda.",
-      icon: <GraduationCap className="w-5 h-5 md:w-6 md:h-6" />,
-      href: "/learning",
-      cta: "Ke Learning Center",
+      href: "/konsultasi",
+      cta: "Tanya AI Sekarang",
     }
   ];
 
   return (
-    <section className="py-16 md:py-20 relative z-10">
+    <section id="pilih-layanan" className="py-16 md:py-20 relative z-10 scroll-mt-24">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-2xl md:text-4xl font-bold mb-4 text-putih">Pilih Layanan <span className="text-gold">Sesuai Kebutuhan</span></h2>
-          <p className="text-putih/60 text-sm md:text-base">Platform KonsultanAI kini makin lengkap. Panduan ini membantu Anda menemukan solusi yang tepat.</p>
+          <p className="text-putih/60 text-sm md:text-base">Dari urusan berkas usaha sampai pertanyaan hukum sehari-hari, pilih jalur yang paling sesuai dengan kebutuhan Anda.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
