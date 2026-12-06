@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/auth/AuthProvider";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
@@ -12,11 +12,55 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
+// Judul besar dan sedang (h1-h3) memakai Playfair Display SemiBold 600.
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: "600",
+  variable: "--font-playfair",
+});
+
+// Daftar layanan untuk data terstruktur (katalog layanan di hasil pencarian).
+const LAYANAN_SEO = [
+  "Pendirian PT, PT Perorangan, dan CV",
+  "Pendirian Yayasan dan Perkumpulan",
+  "Akta Perubahan Badan Usaha",
+  "NIB dan Perizinan OSS-RBA",
+  "Sertifikat Halal, PIRT, BPOM, dan SNI",
+  "Pendaftaran Merek",
+  "Laporan LKPM dan Kepatuhan",
+  "Draf Perjanjian Usaha",
+  "Verifikasi dan Kelayakan Gudang",
+  "Registrasi Kepabeanan",
+  "Persetujuan Impor dan Pertek",
+  "Tanda Daftar Gudang",
+  "Kawasan Berikat dan PLB",
+  "Konsultasi Hukum dengan Asisten AI",
+];
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://konsultan-ai.com"),
-  title: "KonsultanAI - Asisten Hukum AI Pertama di Indonesia",
-  description: "Dapatkan analisis kasus, rekomendasi pasal, dan template dokumen hukum secara instan dan cerdas dengan KonsultanAI. Solusi legal yang cepat, tepat, dan terjangkau untuk seluruh masyarakat Indonesia.",
-  keywords: ["Konsultan AI", "KonsultanAI", "AI Legal Assistant", "Konsultasi Hukum AI", "Hukum Indonesia", "Pengacara AI", "Konsultan Hukum Cerdas", "Bantuan Hukum Online"],
+  title: "Jasa Pendirian PT, Izin Usaha & Ekspor-Impor | KonsultanAI",
+  description: "Jasa legal admin untuk pendirian PT dan CV, NIB dan izin OSS, sertifikat halal, BPOM, merek, izin impor, dan kelayakan gudang. Ada asisten hukum AI dan advokat.",
+  keywords: [
+    "KonsultanAI",
+    "jasa legal admin",
+    "jasa pendirian PT",
+    "jasa pendirian CV",
+    "PT Perorangan",
+    "pengurusan NIB",
+    "izin usaha OSS RBA",
+    "sertifikat halal",
+    "izin edar BPOM",
+    "pendaftaran merek",
+    "laporan LKPM",
+    "izin impor",
+    "persetujuan impor",
+    "registrasi kepabeanan",
+    "kelayakan gudang",
+    "tanda daftar gudang",
+    "konsultasi hukum AI",
+    "cari advokat",
+  ],
   authors: [{ name: "KonsultanAI Team" }],
   creator: "KonsultanAI",
   publisher: "KonsultanAI",
@@ -24,8 +68,8 @@ export const metadata: Metadata = {
     canonical: "./",
   },
   openGraph: {
-    title: "KonsultanAI - Asisten Hukum AI Pertama di Indonesia",
-    description: "Dapatkan analisis kasus, rekomendasi pasal, dan template dokumen hukum secara instan dan cerdas dengan KonsultanAI.",
+    title: "Jasa Pendirian PT, Izin Usaha & Ekspor-Impor | KonsultanAI",
+    description: "Pendirian PT dan CV, izin OSS, merek, izin ekspor-impor, dan kelayakan gudang, ditambah asisten hukum AI untuk pertanyaan hukum sehari-hari.",
     url: "https://konsultan-ai.com",
     siteName: "KonsultanAI",
     images: [
@@ -40,8 +84,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KonsultanAI - Asisten Hukum AI Pertama di Indonesia",
-    description: "Dapatkan analisis kasus dan rekomendasi pasal secara instan dan cerdas dengan KonsultanAI.",
+    title: "Jasa Pendirian PT, Izin Usaha & Ekspor-Impor | KonsultanAI",
+    description: "Pendirian PT dan CV, izin OSS, merek, izin ekspor-impor, dan kelayakan gudang, ditambah asisten hukum AI untuk pertanyaan hukum sehari-hari.",
     images: ["https://konsultan-ai.com/icon.png"],
   },
   robots: {
@@ -65,7 +109,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${poppins.variable} h-full antialiased`}
+      className={`${poppins.variable} ${playfair.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -85,12 +129,22 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Organization",
+              "@type": "LegalService",
               "name": "KonsultanAI",
               "alternateName": "Konsultan AI Indonesia",
               "url": "https://konsultan-ai.com",
               "logo": "https://konsultan-ai.com/icon.png",
-              "description": "Platform Asisten Hukum AI Pertama di Indonesia yang memberikan analisis kasus, rekomendasi pasal, dan template dokumen hukum secara instan dan cerdas.",
+              "image": "https://konsultan-ai.com/icon.png",
+              "description": "Jasa legal admin untuk pendirian badan usaha, perizinan OSS, sertifikasi produk, pendaftaran merek, izin ekspor-impor, dan kelayakan gudang, dilengkapi asisten hukum AI dan direktori advokat.",
+              "areaServed": { "@type": "Country", "name": "Indonesia" },
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Layanan KonsultanAI",
+                "itemListElement": LAYANAN_SEO.map((name) => ({
+                  "@type": "Offer",
+                  "itemOffered": { "@type": "Service", "name": name },
+                })),
+              },
               "contactPoint": {
                 "@type": "ContactPoint",
                 "email": "muhammadnuril155@gmail.com",

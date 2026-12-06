@@ -4,8 +4,8 @@ import { Scale, BookOpen, ShieldCheck } from "lucide-react";
 import ScrollFadeIn from "@/components/ui/ScrollFadeIn";
 
 export const metadata = {
-  title: "Tentang KonsultanAI | Platform Edukasi Hukum Indonesia",
-  description: "Pelajari lebih lanjut tentang misi KonsultanAI dalam menjembatani akses informasi hukum untuk seluruh masyarakat Indonesia berdasarkan asas fiksi hukum.",
+  title: "Tentang KonsultanAI | Legal Admin & Asisten Hukum AI",
+  description: "Kenali KonsultanAI: layanan legal admin untuk badan usaha, perizinan, dan ekspor-impor, serta asisten AI yang menjembatani akses informasi hukum di Indonesia.",
 };
 
 export default function TentangPage() {

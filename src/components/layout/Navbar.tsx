@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, LogIn, Shield, Scale, LogOut, User, Users, ChevronDown, Settings, MessageSquare, FileText, TrendingUp, Briefcase } from "lucide-react";
+import { Menu, X, LogIn, Shield, Scale, LogOut, User, Users, ChevronDown, Settings, MessageSquare, FileText, TrendingUp, Briefcase, Ship } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -49,27 +49,27 @@ export default function Navbar() {
         isScrolled ? "bg-navy/90 backdrop-blur-md shadow-lg py-4 border-b border-putih/10" : "bg-transparent py-6"
       }`}
     >
-      <div className="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+      <div className="container mx-auto px-6 lg:px-12 flex justify-between items-center gap-6">
         <Link href="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 group">
           <div className="relative w-11 h-11 group-hover:scale-105 transition-transform bg-navy-light border border-putih/20 rounded-xl shadow-md overflow-hidden" suppressHydrationWarning>
             <Image src="/images/logo-128.webp" alt="KonsultanAI Logo" fill sizes="44px" priority className="object-cover" suppressHydrationWarning />
           </div>
-          <span className="hidden md:inline-block font-bold text-xl md:text-2xl tracking-tight text-putih dark:text-putih">
+          <span className="hidden md:inline-block font-display font-semibold text-xl md:text-2xl text-putih dark:text-putih [font-synthesis:none]">
             Konsultan<span className="text-gold">AI</span>
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <Link href="/tentang" className={`transition-colors ${pathname === '/tentang' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Tentang</Link>
-          <Link href="/intake" className={`transition-colors ${pathname === '/intake' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Konsultasi AI</Link>
-          <Link href="/berita-politik" className={`transition-colors ${pathname === '/berita-politik' || pathname?.startsWith('/berita-politik') ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Berita Politik</Link>
-
-          <Link href="/legalkita" className={`transition-colors flex items-center gap-1 ${pathname === '/legalkita' || pathname?.startsWith('/legalkita/') ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>
-            <Briefcase className="w-3.5 h-3.5" />
-            LegalKita
+        <div className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium whitespace-nowrap">
+          <Link href="/#layanan" className="transition-colors text-putih/80 hover:text-gold">Layanan</Link>
+          <Link href="/#ekspor-impor" className="transition-colors flex items-center gap-1 text-putih/80 hover:text-gold">
+            <Ship className="w-3.5 h-3.5" />
+            Ekspor-Impor
           </Link>
-          <Link href="/#harga" className={`transition-colors ${pathname === '/#harga' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Harga</Link>
+          <Link href="/konsultasi" className={`transition-colors ${pathname === '/konsultasi' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Tanya AI</Link>
+          <Link href="/marketplace" className={`transition-colors ${pathname === '/marketplace' || pathname?.startsWith('/marketplace/') ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Cari Advokat</Link>
+          <Link href="/#harga" className="transition-colors text-putih/80 hover:text-gold">Harga</Link>
+          <Link href="/tentang" className={`hidden xl:inline transition-colors ${pathname === '/tentang' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Tentang</Link>
 
           {isLoading && !user ? (
             <div className="flex items-center gap-4">
@@ -130,9 +130,9 @@ export default function Navbar() {
                       <p className="text-xs text-gold capitalize">{profile?.role || "User"}</p>
                     </div>
                     
-                    <Link href="/intake" onClick={() => setIsProfileOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-putih/80 hover:bg-putih/5 hover:text-gold transition-colors">
+                    <Link href="/konsultasi" onClick={() => setIsProfileOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-putih/80 hover:bg-putih/5 hover:text-gold transition-colors">
                       <Scale className="w-4 h-4" />
-                      Konsultasi AI (Intake)
+                      Tanya AI
                     </Link>
 
                     {isAdmin ? (
@@ -226,15 +226,15 @@ export default function Navbar() {
           animate={{ opacity: 1, height: "auto" }}
           className="md:hidden bg-navy-light border-t border-putih/20 mt-4 py-4 px-6 flex flex-col gap-4"
         >
-          <Link href="/tentang" className={`${pathname === '/tentang' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Tentang</Link>
-          <Link href="/intake" className={`${pathname === '/intake' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Konsultasi AI</Link>
-          <Link href="/berita-politik" className={`${pathname === '/berita-politik' || pathname?.startsWith('/berita-politik') ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Berita Politik</Link>
-
-          <Link href="/legalkita" className={`flex items-center gap-1.5 ${pathname === '/legalkita' || pathname?.startsWith('/legalkita/') ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>
-            <Briefcase className="w-3.5 h-3.5" />
-            LegalKita UMKM
+          <Link href="/#layanan" className="text-putih/80 hover:text-gold" onClick={() => setIsMobileMenuOpen(false)}>Layanan</Link>
+          <Link href="/#ekspor-impor" className="flex items-center gap-1.5 text-putih/80 hover:text-gold" onClick={() => setIsMobileMenuOpen(false)}>
+            <Ship className="w-3.5 h-3.5" />
+            Ekspor-Impor
           </Link>
-          <Link href="/#harga" className={`${pathname === '/#harga' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Harga</Link>
+          <Link href="/konsultasi" className={`${pathname === '/konsultasi' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Tanya AI</Link>
+          <Link href="/marketplace" className={`${pathname === '/marketplace' || pathname?.startsWith('/marketplace/') ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Cari Advokat</Link>
+          <Link href="/#harga" className="text-putih/80 hover:text-gold" onClick={() => setIsMobileMenuOpen(false)}>Harga</Link>
+          <Link href="/tentang" className={`${pathname === '/tentang' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Tentang</Link>
 
 
           {isLoading && !user ? (
@@ -262,8 +262,8 @@ export default function Navbar() {
                 </Link>
               )}
 
-              <Link href="/intake" className="bg-gold text-navy text-center py-3 rounded-xl font-bold mt-2" onClick={() => setIsMobileMenuOpen(false)}>
-                Mulai Konsultasi AI
+              <Link href="/chat" className="bg-gold text-navy text-center py-3 rounded-xl font-bold mt-2" onClick={() => setIsMobileMenuOpen(false)}>
+                Hubungi Admin
               </Link>
               <Link href="/pengaturan" className="flex items-center justify-center gap-2 text-putih border border-putih/20 py-3 rounded-xl font-bold mt-2 hover:bg-putih/5 transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
                 <Settings className="w-4 h-4" />
