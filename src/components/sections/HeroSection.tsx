@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Scale, Shield, BookOpen } from "lucide-react";
+import { ArrowRight, Scale, Building2, Ship } from "lucide-react";
 import Link from "next/link";
 
 export default function HeroSection() {
@@ -20,32 +20,27 @@ export default function HeroSection() {
           transition={{ duration: 0.6 }}
           className="hero-content"
         >
-          <div className="hero-badge">
-            <span className="flex h-2 w-2 rounded-full bg-merah animate-pulse"></span>
-            <span className="text-sm font-medium">Mencakup Seluruh Bidang Hukum Indonesia</span>
-          </div>
-
           <h1 className="hero-title">
-            Memahami Hukum Indonesia Dengan <span className="hero-title-highlight">Cepat & Cerdas</span>
+            Urus Legalitas & Izin Usaha Anda <span className="hero-title-highlight">Sampai Beres</span>
           </h1>
 
           <p className="hero-description">
-            AI Legal Assistant pertama di Indonesia yang membantu Anda menganalisis masalah hukum, menemukan pasal relevan, dan memberikan solusi dalam hitungan detik.
+            Tim legal admin kami mengurus pendirian PT, izin OSS, sampai dokumen ekspor-impor dan kelayakan gudang. Punya masalah hukum sehari-hari? Tanyakan dulu ke asisten AI yang merujuk pada peraturan yang berlaku.
           </p>
 
           <div className="hero-buttons-wrapper">
-            <Link 
-              href="/intake" 
+            <Link
+              href="/chat"
               className="btn-primary group"
             >
-              Mulai Konsultasi Gratis
+              Konsultasikan dengan Admin
               <ArrowRight className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <Link 
-              href="#cara-kerja" 
+            <Link
+              href="/konsultasi"
               className="btn-secondary"
             >
-              Pelajari Cara Kerja
+              Tanya AI Sekarang
             </Link>
           </div>
         </motion.div>
@@ -57,9 +52,9 @@ export default function HeroSection() {
           className="hero-features-grid"
         >
           {[
-            { icon: <Scale className="w-5 h-5" />, title: "Analisis Instan", desc: "Hasil analisis dalam < 10 detik" },
-            { icon: <Shield className="w-5 h-5" />, title: "Privasi Terjamin", desc: "Data & riwayat kasus aman" },
-            { icon: <BookOpen className="w-5 h-5" />, title: "Database Hukum Lengkap", desc: "KUHP Lama & Baru, Perdata & Lainnya" },
+            { icon: <Building2 className="w-5 h-5" />, title: "Legalitas & Perizinan", desc: "PT, CV, NIB, OSS, merek, halal" },
+            { icon: <Ship className="w-5 h-5" />, title: "Ekspor-Impor & Gudang", desc: "Kepabeanan, PI, kelayakan gudang" },
+            { icon: <Scale className="w-5 h-5" />, title: "Asisten Hukum AI", desc: "Tanya masalah hukum kapan saja" },
           ].map((feature, idx) => (
             <div key={idx} className="hero-feature-card">
               <div className="hero-feature-icon">

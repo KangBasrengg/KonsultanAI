@@ -1,99 +1,145 @@
-# ⚖️ KonsultanAI
+# KonsultanAI
 
-**Platform Bantuan Hukum Pintar Pertama di Indonesia yang Didukung oleh Kecerdasan Buatan (AI) & Ekosistem Advokat Terverifikasi.**
+**Jasa legal admin untuk pendirian PT dan CV, perizinan usaha OSS, dan izin ekspor-impor, dilengkapi asisten hukum AI dan direktori advokat terverifikasi.**
 
-![KonsultanAI Banner](https://konsultan-ai.com/icon.png)
+Situs: [konsultan-ai.com](https://konsultan-ai.com)
 
----
-
-## 📖 Tentang KonsultanAI (Pendekatan 5W1H)
-
-KonsultanAI bukan sekadar aplikasi web biasa. Ini adalah sebuah upaya untuk **mendemokratisasi akses keadilan hukum** di Indonesia menggunakan teknologi modern. Berikut adalah penjelasan lengkap mengenai ekosistem aplikasi ini:
-
-### 1. WHAT (Apa itu KonsultanAI?)
-
-KonsultanAI adalah platform _Legal-Tech_ komprehensif yang menjembatani kesenjangan antara masyarakat umum dan layanan hukum. Fitur utamanya meliputi:
-
-- **AI Triage (Intake Form):** Chatbot pintar yang melakukan analisis awal terhadap kasus hukum pengguna secara _real-time_.
-- **Template Dokumen Hukum:** Koleksi draft dokumen hukum (seperti somasi, surat kuasa, dll) yang dapat diunduh (tergantung _Subscription Tier_).
-- **Marketplace Advokat:** Direktori advokat profesional terverifikasi di mana pengguna dapat melihat profil, spesialisasi, dan mem-booking sesi konsultasi _live-chat_.
-- **Government & Enterprise Analytics:** Dashboard analitik khusus yang memetakan tren permasalahan hukum berdasarkan demografi dan wilayah di Indonesia.
-
-### 2. WHO (Siapa yang menggunakan KonsultanAI?)
-
-Platform ini dirancang untuk ekosistem multi-aktor:
-
-- **Masyarakat Umum (B2C):** Individu yang sedang menghadapi masalah hukum (penipuan, perceraian, sengketa tanah) namun bingung harus mulai dari mana.
-- **Bisnis & UMKM (B2B):** Perusahaan yang membutuhkan _draft_ dokumen legal atau panduan hukum bisnis tanpa harus meng-hire _in-house counsel_ mahal.
-- **Advokat Profesional:** Pengacara tersumpah yang ingin memperluas jangkauan klien mereka secara digital dan aman.
-- **Pemerintah & Peneliti (B2G):** Instansi yang membutuhkan data analitik mengenai tren kasus hukum (misal: tingginya kasus penipuan online di Jawa Barat).
-
-### 3. WHY (Mengapa KonsultanAI dibangun?)
-
-- **Akses Hukum yang Elitis:** Biaya untuk berkonsultasi dengan pengacara seringkali sangat mahal, membuat rakyat kelas menengah ke bawah takut mencari keadilan.
-- **Literasi Hukum yang Rendah:** Banyak orang yang tertipu karena kurangnya pemahaman hukum dasar. KonsultanAI hadir dengan **Legal Learning Center** untuk mengedukasi masyarakat.
-- **Inefisiensi Birokrasi:** Analisis awal oleh AI menghemat waktu advokat hingga 60%, karena pengguna datang dengan ringkasan kasus (kronologi) yang sudah distrukturkan oleh sistem.
-
-### 4. WHERE (Di mana KonsultanAI beroperasi?)
-
-- **User Endpoint:** Dapat diakses secara fleksibel dari browser Desktop maupun Mobile di [konsultan-ai.com](https://konsultan-ai.com).
-- **Infrastruktur:**
-  - **Frontend & Backend:** Next.js (App Router) + TypeScript.
-  - **Database & Auth:** Supabase (PostgreSQL dengan _Row Level Security_).
-  - **Payment Gateway:** Midtrans (Snap & Webhook).
-  - **AI Engine:** Integrasi dengan Large Language Models melalui AI SDK.
-
-### 5. WHEN (Kapan KonsultanAI digunakan?)
-
-- **Kapan saja (24/7):** Berbeda dengan kantor hukum tradisional yang tutup pada malam hari, AI konsultan selalu aktif merespons kondisi darurat (_First Aid Legal Help_).
-- Setelah fase AI selesai, sesi konsultasi lanjutan dengan manusia (Advokat) dapat dijadwalkan (_Booking_) sesuai ketersediaan.
-
-### 6. HOW (Bagaimana KonsultanAI Bekerja?)
-
-1.  **Registrasi & Auth:** Pengguna masuk menggunakan integrasi Auth yang aman (Supabase).
-2.  **Triage:** Pengguna menceritakan masalah mereka. AI mencocokkannya dengan pasal-pasal relevan (KUHP, KUHPerdata, UU ITE, dll).
-3.  **Upgrade Tier:** Pengguna dapat berlangganan (Basic, Pro, Enterprise) via **Midtrans**. Sistem mendeteksi notifikasi (_Webhook_) dan memperbarui status akun menggunakan _Optimistic Locking_ untuk mencegah data _racing_.
-4.  **Booking Advokat:** Uang pembayaran dialokasikan sebagai saldo (_Balance_) ke akun Advokat secara otomatis saat sesi selesai/terkonfirmasi.
-5.  **Secure Live Chat:** Pengguna dan advokat berdiskusi di dalam _room_ obrolan terenkripsi dengan batas waktu yang telah ditentukan oleh sistem.
+![Logo KonsultanAI](https://konsultan-ai.com/icon.png)
 
 ---
 
-## 🛠️ Stack Teknologi & Arsitektur
+## Tentang KonsultanAI
 
-- **Framework:** Next.js 16 (App Router)
-- **Bahasa:** TypeScript
-- **Styling:** Tailwind CSS + Framer Motion (untuk micro-animations)
-- **Backend as a Service (BaaS):** Supabase (Auth, Database, Realtime WebSockets)
-- **Pembayaran:** Midtrans (Client Snap & Server Webhook)
-- **AI Processing:** Vercel AI SDK
+KonsultanAI membantu pelaku usaha dan masyarakat di Indonesia menyelesaikan urusan legalitas. Ada tiga layanan yang saling melengkapi:
 
-## 🚀 Instalasi & Menjalankan secara Lokal
+1. **Layanan legal admin.** Tim legal admin mengerjakan berkas pendirian badan usaha, perizinan, dan dokumen ekspor-impor sampai selesai.
+2. **Asisten hukum AI.** Pengguna menceritakan masalah hukumnya lewat chat, lalu mendapat penjelasan awal beserta dasar hukum yang relevan.
+3. **Cari advokat.** Untuk perkara yang butuh pendampingan di kepolisian atau pengadilan, pengguna bisa memilih advokat terverifikasi dan memesan sesi konsultasi.
 
-1. Clone repositori ini.
-2. Install dependensi:
+Legal admin mengurus dokumen dan perizinan. Pendampingan perkara hanya dilakukan advokat sesuai UU No. 18 Tahun 2003, dan hasil AI bersifat edukasi awal, bukan pengganti nasihat advokat.
+
+## Layanan
+
+### Legal admin: badan usaha dan perizinan
+
+| Layanan | Cakupan |
+| --- | --- |
+| Pendirian PT, PT Perorangan, dan CV | Pengecekan nama, akta notaris, SK Kemenkumham, dan NIB |
+| Yayasan dan Perkumpulan | Akta pendirian dan pengesahan badan hukum |
+| Akta Perubahan | Pergantian direksi atau pemegang saham, penambahan KBLI, perubahan modal |
+| NIB dan Perizinan OSS-RBA | Pemilihan KBLI, NIB, sertifikat standar, dan izin usaha |
+| Halal, PIRT, BPOM, dan SNI | Sertifikasi dan izin edar produk pangan, kosmetik, dan barang wajib SNI |
+| Pendaftaran Merek | Penelusuran merek serupa dan permohonan ke DJKI |
+| Laporan LKPM dan Kepatuhan | Laporan penanaman modal tiap triwulan dan pengingat masa berlaku izin |
+| Draf Perjanjian Usaha | Perjanjian kerja sama, sewa, jual beli, dan perjanjian kerja |
+
+### Legal admin: ekspor-impor dan gudang
+
+| Layanan | Cakupan |
+| --- | --- |
+| Verifikasi dan Kelayakan Gudang | Persiapan dokumen dan kondisi gudang sebelum inspeksi kementerian |
+| Registrasi Kepabeanan | Akses kepabeanan Bea Cukai untuk importir dan eksportir baru |
+| Persetujuan Impor dan Pertek | Pengajuan PI lewat Inatrade/SINSW beserta pertimbangan teknis kementerian |
+| Tanda Daftar Gudang | Pendaftaran gudang usaha lewat OSS |
+| Kawasan Berikat dan PLB | Pendampingan perizinan fasilitas kepabeanan untuk gudang dan pabrik |
+
+Biaya layanan legal admin dihitung setelah admin memeriksa kebutuhan dan dokumen yang sudah dimiliki klien.
+
+### Asisten hukum AI
+
+- **Konsultasi lewat chat** tentang masalah hukum sehari-hari, dengan rujukan ke peraturan Indonesia seperti KUHP Nasional (UU No. 1/2023), KUH Perdata, UU Ketenagakerjaan, dan UU ITE.
+- **LegalKita:** pembuat dokumen hukum dan pemeriksa risiko klausul kontrak dari berkas PDF atau DOCX.
+- **Template dokumen hukum** seperti somasi dan surat kuasa.
+- **Legal Learning Center** dan portal **Berita Politik** untuk edukasi hukum.
+- Paket langganan dan top-up kuota AI, dibayar lewat Midtrans.
+
+### Cari advokat
+
+Direktori advokat terverifikasi dengan profil, spesialisasi, pemesanan sesi, dan live chat antara pengguna dan advokat.
+
+## Untuk Siapa
+
+- **Pendiri usaha dan UMKM** yang perlu mendirikan PT atau CV dan mengurus NIB, izin edar, atau merek.
+- **Importir dan eksportir** yang perlu registrasi kepabeanan, persetujuan impor, atau kelayakan gudang.
+- **Masyarakat umum** yang ingin memahami posisi hukumnya sebelum mengambil langkah.
+- **Advokat** yang ingin menerima klien secara daring.
+- **Instansi dan organisasi** yang memakai akun enterprise dan dasbor analitik tren kasus.
+
+## Stack Teknologi
+
+- **Framework:** Next.js 16 (App Router, Turbopack) dengan TypeScript
+- **Tampilan:** Tailwind CSS v4 dan Framer Motion. Font Playfair Display untuk judul, Poppins untuk teks.
+- **Database dan Auth:** Supabase (PostgreSQL dengan Row Level Security, Realtime)
+- **AI:** Google Gemini lewat AI SDK
+- **Pembayaran:** Midtrans (Snap dan webhook)
+- **Email:** Nodemailer (SMTP)
+- **Pengujian:** Playwright E2E
+
+## Menjalankan Secara Lokal
+
+1. Clone repositori ini, lalu pasang dependensi:
    ```bash
    npm install
    ```
-3. Salin file `.env.example` ke `.env.local` (Anda perlu mengisi keys Supabase, Midtrans, dan AI API).
-4. Jalankan _development server_:
+2. Buat file `.env.local` dan isi variabel berikut:
+
+   | Variabel | Keterangan |
+   | --- | --- |
+   | `NEXT_PUBLIC_SUPABASE_URL` | URL project Supabase |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key Supabase |
+   | `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY` | Client key Midtrans |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Service role key, hanya dipakai di server |
+   | `GEMINI_API_KEY` | API key Google Gemini |
+   | `MIDTRANS_SERVER_KEY` | Server key Midtrans |
+   | `MIDTRANS_IS_PRODUCTION` | `true` untuk mode produksi Midtrans |
+   | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Pengiriman email |
+   | `ADMIN_EMAIL` | Alamat tujuan notifikasi admin |
+   | `CRON_SECRET` | Pengaman endpoint cron |
+
+3. Jalankan server pengembangan:
    ```bash
    npm run dev
    ```
-5. Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
+4. Buka [http://localhost:3000](http://localhost:3000).
 
-## 🔒 Security & Engineering Best Practices
+## Deploy ke cPanel (Node.js App)
 
-Aplikasi ini di-build dengan standar produksi enterprise:
+Proyek memakai `output: "standalone"`, sehingga hasil build bisa dijalankan dengan `server.js` di menu Setup Node.js App.
 
-- **Atomic Database Operations:** Seluruh pemotongan/penambahan token dan saldo advokat menggunakan PostgreSQL RPC dengan locking transaksi atomik (mencegah _race condition_ dan _double-spending_).
-- **Zero Leaks & Strict Privacy:** Perlindungan berkas sensitif (`.env*`, `*.pdf`, `*.docx`) dan sanitasi logging produksi.
-- **Middleware Authorization:** Proteksi berlapis seluruh endpoint API via validasi sesi cookie Supabase.
-- **Verification & Idempotency:** Penanganan Webhook Midtrans dengan verifikasi SHA-512 `signature_key` dan pencegahan duplikasi eksekusi.
-- **Automated Quality Assurance:** Rangkaian Playwright E2E automated testing untuk menjaga integritas alur pengguna kritis.
+1. Isi variabel `NEXT_PUBLIC_*` sebelum build, karena nilainya tertanam saat build.
+2. Jalankan build:
+   ```bash
+   npm run build
+   ```
+3. Salin `.next/static` ke `.next/standalone/.next/static` dan `public` ke `.next/standalone/public`, lalu kemas isi `.next/standalone` menjadi `.tar.gz`.
+4. Upload dan ekstrak di folder aplikasi cPanel. Pakai Node.js 20 atau lebih baru dengan startup file `server.js`.
+5. Isi variabel server (service role key, Gemini, Midtrans, SMTP) di menu Setup Node.js App. Jangan simpan di file yang ikut diunggah.
+
+## SEO
+
+- Metadata, Open Graph, dan Twitter Card diatur di `src/app/layout.tsx`, dengan kata kunci layanan legal admin, perizinan usaha, dan ekspor-impor.
+- Data terstruktur JSON-LD: `LegalService` beserta katalog layanan, `WebSite`, dan `FAQPage` di beranda.
+- `src/app/sitemap.ts` membuat sitemap dinamis untuk halaman statis, template dokumen, materi belajar, dan berita.
+- `src/app/robots.ts` menutup halaman akun, chat pribadi, admin, dan API dari mesin pencari.
+
+## Keamanan
+
+- **Operasi database atomik:** pemotongan dan penambahan token serta saldo advokat memakai RPC PostgreSQL dengan locking, untuk mencegah race condition dan double-spending.
+- **Otorisasi di middleware:** endpoint API divalidasi lewat sesi cookie Supabase.
+- **Webhook Midtrans:** verifikasi `signature_key` SHA-512 dan pencegahan eksekusi ganda.
+- **Privasi:** berkas sensitif (`.env*`, `*.pdf`, `*.docx`) dikecualikan dari repositori, dan logging produksi disanitasi.
 
 ---
 
 ## 📜 Changelog & Versioning History
+
+### [v3.0.0] - 2026-12 - _Perluasan ke Layanan Legal Admin_
+
+- **Scope bisnis:** KonsultanAI kini menawarkan layanan legal admin untuk pendirian badan usaha, perizinan OSS, sertifikasi produk, merek, serta izin ekspor-impor dan kelayakan gudang. Asisten hukum AI dan direktori advokat tetap tersedia.
+- **Beranda:** Konten disusun ulang untuk layanan baru, ditambah bagian Ekspor-Impor dan intro scroll masuk ke ruang sidang.
+- **Tipografi:** Judul memakai Playfair Display SemiBold.
+- **SEO:** Kata kunci, deskripsi, dan data terstruktur (`LegalService`, `FAQPage`) disesuaikan dengan layanan baru.
+- **Deploy:** Build `standalone` untuk cPanel Node.js App.
 
 ### [v2.1.2] - 2026-11 - _AI Engine Upgrade to Gemini 3.5 Flash-Lite_
 

@@ -41,8 +41,8 @@ export default function StatsSection() {
 
   const stats = [
     { value: userCount !== null ? `${userCount}` : "...", label: "Total Pengguna" },
-    { value: "85%", label: "Akurasi Analisis" },
-    { value: "< 10s", label: "Waktu Respon" },
+    { value: "3", label: "Kelompok Layanan Legal Admin" },
+    { value: "24 Jam", label: "Asisten Hukum AI" },
     { value: "Semua", label: "Bidang Hukum" },
   ];
 

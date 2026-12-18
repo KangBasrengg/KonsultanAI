@@ -1,29 +1,29 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Edit3, Cpu, FileText, CheckCircle } from "lucide-react";
+import { Edit3, Search, FileText, CheckCircle } from "lucide-react";
 
 export default function HowItWorks() {
   const steps = [
     {
       icon: <Edit3 className="w-8 h-8" />,
-      title: "Ceritakan Kronologi",
-      desc: "Tuliskan kejadian, waktu, dan pihak yang terlibat dengan bahasa sehari-hari Anda."
+      title: "Ceritakan Kebutuhan",
+      desc: "Lewat Tanya AI atau langsung chat dengan admin. Sebutkan jenis usaha dan dokumen yang sudah ada."
     },
     {
-      icon: <Cpu className="w-8 h-8" />,
-      title: "AI Menganalisis",
-      desc: "Teknologi NLP kami mengidentifikasi bidang hukum yang relevan dan mencocokkannya dengan pasal-pasal dari undang-undang terkait."
+      icon: <Search className="w-8 h-8" />,
+      title: "Admin Memeriksa",
+      desc: "Admin mencocokkan syarat dengan kondisi Anda, lalu memberi daftar dokumen dan rincian biaya."
     },
     {
       icon: <FileText className="w-8 h-8" />,
-      title: "Terima Laporan",
-      desc: "Dapatkan penjelasan hukum sederhana, pasal terkait, dan delik perkara."
+      title: "Berkas Diproses",
+      desc: "Admin mengurus ke OSS, DJKI, Inatrade, atau Bea Cukai sesuai layanan, dan mengabari setiap tahap."
     },
     {
       icon: <CheckCircle className="w-8 h-8" />,
-      title: "Ambil Tindakan",
-      desc: "Gunakan hasil analisis sebagai langkah awal untuk penyelesaian masalah Anda."
+      title: "Hasil Diserahkan",
+      desc: "Dokumen yang sudah terbit dikirim ke Anda dalam bentuk digital, dan fisik bila diperlukan."
     }
   ];
 
@@ -46,8 +46,8 @@ export default function HowItWorks() {
     <section id="cara-kerja" className="py-24 relative">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl md:text-4xl font-bold mb-4 text-putih">Cara Kerja <span className="text-gold">AI</span></h2>
-          <p className="text-putih/60 text-sm md:text-base">Hanya butuh 4 langkah mudah untuk memahami posisi hukum Anda tanpa perlu menggunakan istilah yang rumit.</p>
+          <h2 className="text-2xl md:text-4xl font-bold mb-4 text-putih">Cara Kerja <span className="text-gold">Layanan</span></h2>
+          <p className="text-putih/60 text-sm md:text-base">Perjalanan satu berkas, dari pertama kali Anda bercerita sampai dokumen jadi di tangan.</p>
         </div>
 
         <motion.div 

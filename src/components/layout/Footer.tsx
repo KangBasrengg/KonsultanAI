@@ -14,12 +14,12 @@ export default function Footer() {
               <div className="relative w-10 h-10 bg-navy-light border border-putih/20 rounded-xl shadow-md overflow-hidden">
                 <Image src="/images/logo-128.webp" alt="KonsultanAI Logo" fill sizes="40px" className="object-cover" />
               </div>
-              <span className="font-bold text-xl tracking-tight text-putih">
+              <span className="font-display font-semibold text-xl text-putih [font-synthesis:none]">
                 Konsultan<span className="text-gold">AI</span>
               </span>
             </Link>
             <p className="text-putih/60 text-xs leading-relaxed mt-2">
-              Memahami Hukum Indonesia Dengan Cepat, Mudah, dan Cerdas. Platform Legal Technology kebanggaan bangsa.
+              Layanan legal admin untuk usaha di Indonesia, dari pendirian badan usaha, perizinan, sampai ekspor-impor. Dilengkapi asisten AI untuk pertanyaan hukum sehari-hari.
             </p>
           </div>
 
@@ -27,9 +27,12 @@ export default function Footer() {
             <div>
               <h3 className="font-semibold text-sm mb-4 text-putih/90">Tautan</h3>
               <ul className="space-y-2 text-xs text-putih/60">
-                <li><Link href="#cara-kerja" className="hover:text-gold transition-colors">Cara Kerja</Link></li>
-                <li><Link href="#fitur" className="hover:text-gold transition-colors">Keunggulan</Link></li>
-                <li><Link href="#harga" className="hover:text-gold transition-colors">Harga Premium</Link></li>
+                <li><Link href="/#layanan" className="hover:text-gold transition-colors">Layanan Legal Admin</Link></li>
+                <li><Link href="/#ekspor-impor" className="hover:text-gold transition-colors">Ekspor-Impor & Gudang</Link></li>
+                <li><Link href="/#cara-kerja" className="hover:text-gold transition-colors">Cara Kerja</Link></li>
+                <li><Link href="/konsultasi" className="hover:text-gold transition-colors">Tanya AI</Link></li>
+                <li><Link href="/marketplace" className="hover:text-gold transition-colors">Cari Advokat</Link></li>
+                <li><Link href="/#harga" className="hover:text-gold transition-colors">Paket Asisten AI</Link></li>
               </ul>
             </div>
 

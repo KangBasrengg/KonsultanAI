@@ -106,9 +106,9 @@ export default function DemoSection() {
             transition={{ delay: 0.1 }}
             className="text-2xl lg:text-4xl font-bold text-putih leading-tight"
           >
-            Sistem Analisis Hukum <br />
+            Tanya Masalah Hukum <br />
             <span className="text-gold font-light italic">
-              Secara Real-time
+              Sehari-hari ke AI
             </span>
           </motion.h2>
 
@@ -119,9 +119,9 @@ export default function DemoSection() {
             transition={{ delay: 0.2 }}
             className="text-putih/60 text-sm md:text-base leading-relaxed max-w-lg"
           >
-            Uji kecerdasan buatan kami. Ketikkan kronologi kejadian apa saja,
-            dan AI akan langsung memetakan undang-undang yang relevan serta
-            memberikan rekomendasi tindakan taktis.
+            Belum perlu legal admin atau advokat? Ceritakan kejadiannya ke
+            asisten AI. AI mengenali apakah masalahnya pidana, perdata, atau
+            perizinan, lalu menunjukkan aturan yang relevan dan langkah berikutnya.
           </motion.p>
 
           <ul className="space-y-4 pt-2">

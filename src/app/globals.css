@@ -18,6 +18,20 @@
   --color-merah: var(--theme-merah);
   --color-putih: var(--theme-putih);
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+}
+
+/* Judul besar dan sedang: Playfair Display SemiBold 600.
+   Hanya bobot 600 yang dimuat, dan font-synthesis dimatikan, jadi kelas font-bold/font-black
+   yang sudah ada di komponen tetap tampil 600 (tidak ditebalkan palsu oleh browser). */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-synthesis: none;
+    letter-spacing: normal;
+  }
 }
 
 /* =========================================
