@@ -67,7 +67,6 @@ export default function Navbar() {
             Ekspor-Impor
           </Link>
           <Link href="/konsultasi" className={`transition-colors ${pathname === '/konsultasi' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Tanya AI</Link>
-          <Link href="/marketplace" className={`transition-colors ${pathname === '/marketplace' || pathname?.startsWith('/marketplace/') ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Cari Advokat</Link>
           <Link href="/#harga" className="transition-colors text-putih/80 hover:text-gold">Harga</Link>
           <Link href="/tentang" className={`hidden xl:inline transition-colors ${pathname === '/tentang' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`}>Tentang</Link>
 
@@ -232,7 +231,6 @@ export default function Navbar() {
             Ekspor-Impor
           </Link>
           <Link href="/konsultasi" className={`${pathname === '/konsultasi' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Tanya AI</Link>
-          <Link href="/marketplace" className={`${pathname === '/marketplace' || pathname?.startsWith('/marketplace/') ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Cari Advokat</Link>
           <Link href="/#harga" className="text-putih/80 hover:text-gold" onClick={() => setIsMobileMenuOpen(false)}>Harga</Link>
           <Link href="/tentang" className={`${pathname === '/tentang' ? 'text-gold font-semibold' : 'text-putih/80 hover:text-gold'}`} onClick={() => setIsMobileMenuOpen(false)}>Tentang</Link>
 

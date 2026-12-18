@@ -2,7 +2,7 @@
 export const HOME_FAQS = [
   {
     q: "Apa bedanya layanan legal admin dengan advokat?",
-    a: "Legal admin mengurus dokumen dan perizinan, misalnya pendirian PT, NIB, merek, izin impor, dan kelayakan gudang. Pendampingan perkara di kepolisian atau pengadilan hanya bisa dilakukan advokat (UU No. 18 Tahun 2003). Untuk itu, Anda bisa mencari advokat di menu Cari Advokat."
+    a: "Legal admin mengurus dokumen dan perizinan, misalnya pendirian PT, NIB, merek, izin impor, dan kelayakan gudang. Pendampingan perkara di kepolisian atau pengadilan hanya bisa dilakukan advokat (UU No. 18 Tahun 2003). Untuk itu, Anda bisa mencari advokat lewat halaman Cari Advokat di bagian bawah situs."
   },
   {
     q: "Berapa biaya layanan legal admin?",
