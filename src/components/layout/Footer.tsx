@@ -3,6 +3,7 @@
 import { Heart, Globe } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { HOODTECH_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -75,7 +76,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://hoodtech.my.id" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-gold transition-colors group">
+                <a href={HOODTECH_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-gold transition-colors group">
                   <div className="p-2 bg-putih/5 rounded-lg group-hover:bg-gold/10 transition-colors">
                     <Globe className="w-4 h-4" />
                   </div>
@@ -91,7 +92,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-putih/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-putih/50">
-          <p>© {new Date().getFullYear()} <a href="https://hoodtech.my.id" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Hoodtech</a>. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} <a href={HOODTECH_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Hoodtech</a>. All rights reserved.</p>
           <p className="flex items-center gap-1">
             Dibuat dengan <Heart className="w-3.5 h-3.5 text-merah/80 fill-merah/80" /> di Indonesia
           </p>

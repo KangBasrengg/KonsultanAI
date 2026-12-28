@@ -1,5 +1,6 @@
 import jsPDF from "jspdf";
 import { LOGO_BASE64 } from "./logo-base64";
+import { SITE_HOST } from "@/lib/site";
 
 // ── Color Palette (matching KonsultanAI branding) ─────────────────────
 const COLORS = {
@@ -612,7 +613,7 @@ function drawPageFooter(doc: jsPDF, totalPages: number) {
   doc.setFontSize(6);
   doc.setFont("helvetica", "normal");
   setColor(doc, COLORS.goldDark);
-  doc.text("konsultan-ai.com", 14, y + 10);
+  doc.text(SITE_HOST, 14, y + 10);
 
   // Page number badge
   const pageNum = (doc as any).internal.getCurrentPageInfo().pageNumber;

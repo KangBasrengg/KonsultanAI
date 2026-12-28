@@ -5,6 +5,7 @@ import AuthProvider from "@/components/auth/AuthProvider";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import GlobalBackground from "@/components/layout/GlobalBackground";
 import Script from "next/script";
+import { SITE_URL } from "@/lib/site";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -38,7 +39,7 @@ const LAYANAN_SEO = [
 ];
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://konsultan-ai.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Jasa Pendirian PT, Izin Usaha & Ekspor-Impor | KonsultanAI",
   description: "Jasa legal admin untuk pendirian PT dan CV, NIB dan izin OSS, sertifikat halal, BPOM, merek, izin impor, dan kelayakan gudang. Ada asisten hukum AI dan advokat.",
   keywords: [
@@ -70,11 +71,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jasa Pendirian PT, Izin Usaha & Ekspor-Impor | KonsultanAI",
     description: "Pendirian PT dan CV, izin OSS, merek, izin ekspor-impor, dan kelayakan gudang, ditambah asisten hukum AI untuk pertanyaan hukum sehari-hari.",
-    url: "https://konsultan-ai.com",
+    url: SITE_URL,
     siteName: "KonsultanAI",
     images: [
       {
-        url: "https://konsultan-ai.com/icon.png",
+        url: `${SITE_URL}/icon.png`,
         width: 800,
         height: 800,
       },
@@ -86,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jasa Pendirian PT, Izin Usaha & Ekspor-Impor | KonsultanAI",
     description: "Pendirian PT dan CV, izin OSS, merek, izin ekspor-impor, dan kelayakan gudang, ditambah asisten hukum AI untuk pertanyaan hukum sehari-hari.",
-    images: ["https://konsultan-ai.com/icon.png"],
+    images: [`${SITE_URL}/icon.png`],
   },
   robots: {
     index: true,
@@ -132,9 +133,9 @@ export default function RootLayout({
               "@type": "LegalService",
               "name": "KonsultanAI",
               "alternateName": "Konsultan AI Indonesia",
-              "url": "https://konsultan-ai.com",
-              "logo": "https://konsultan-ai.com/icon.png",
-              "image": "https://konsultan-ai.com/icon.png",
+              "url": SITE_URL,
+              "logo": `${SITE_URL}/icon.png`,
+              "image": `${SITE_URL}/icon.png`,
               "description": "Jasa legal admin untuk pendirian badan usaha, perizinan OSS, sertifikasi produk, pendaftaran merek, izin ekspor-impor, dan kelayakan gudang, dilengkapi asisten hukum AI dan direktori advokat.",
               "areaServed": { "@type": "Country", "name": "Indonesia" },
               "hasOfferCatalog": {
@@ -152,7 +153,7 @@ export default function RootLayout({
                 "availableLanguage": ["Indonesian", "English"]
               },
               "sameAs": [
-                "https://konsultan-ai.com"
+                SITE_URL
               ]
             })
           }}
@@ -164,10 +165,10 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebSite",
               "name": "KonsultanAI",
-              "url": "https://konsultan-ai.com",
+              "url": SITE_URL,
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://konsultan-ai.com/learning?q={search_term_string}",
+                "target": `${SITE_URL}/learning?q={search_term_string}`,
                 "query-input": "required name=search_term_string"
               }
             })

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { notFound } from "next/navigation";
 import LearningCategoryClient from "./LearningCategoryClient";
+import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         title: `${category.name} - KonsultanAI Learning Center`,
         description: category.description || `Pelajari materi hukum kategori ${category.name}`,
-        url: `https://konsultan-ai.com/learning/category/${slug}`,
+        url: `${SITE_URL}/learning/category/${slug}`,
       }
     };
   } catch {

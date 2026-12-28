@@ -2,9 +2,9 @@
 
 **Jasa legal admin untuk pendirian PT dan CV, perizinan usaha OSS, dan izin ekspor-impor, dilengkapi asisten hukum AI dan direktori advokat terverifikasi.**
 
-Situs: [konsultan-ai.com](https://konsultan-ai.com)
+Situs: [konsultan-ai.vercel.app](https://konsultan-ai.vercel.app)
 
-![Logo KonsultanAI](https://konsultan-ai.com/icon.png)
+![Logo KonsultanAI](https://konsultan-ai.vercel.app/icon.png)
 
 ---
 

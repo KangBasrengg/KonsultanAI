@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { createClient } from '@/lib/supabase/server';
+import { SITE_URL } from '@/lib/site';
 
 // JagoanHosting SMTP transporter
 const transporter = nodemailer.createTransport({
@@ -111,7 +112,7 @@ export async function POST(request: Request) {
             
             <div style="margin-top: 32px; padding: 16px; background: #1a2a4a; border-radius: 12px; border-left: 4px solid #d4af37;">
               <p style="margin: 0; font-size: 13px; color: #8899aa;">
-                ⚠️ Segera verifikasi pembayaran ini dan aktifkan layanan user melalui <a href="https://konsultan-ai.com/admin" style="color: #d4af37;">Admin Dashboard</a>.
+                ⚠️ Segera verifikasi pembayaran ini dan aktifkan layanan user melalui <a href="${SITE_URL}/admin" style="color: #d4af37;">Admin Dashboard</a>.
               </p>
             </div>
           </div>

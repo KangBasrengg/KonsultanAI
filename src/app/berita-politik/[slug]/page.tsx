@@ -9,6 +9,7 @@ import {
   extractNewsExcerpt,
 } from "@/lib/political-news";
 import BeritaDetailClient from "./BeritaDetailClient";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         title: `${matched.title} - KonsultanAI`,
         description: shortDesc,
-        url: `https://konsultan-ai.com/berita-politik/${decodedSlug}`,
+        url: `${SITE_URL}/berita-politik/${decodedSlug}`,
       },
     };
   } catch {

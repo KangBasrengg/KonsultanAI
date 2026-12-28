@@ -4,6 +4,7 @@ import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { notFound, redirect } from "next/navigation";
 import LearningMaterialClient from "./LearningMaterialClient";
 import { POLITIK_CATEGORY_ID } from "@/lib/political-news";
+import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 0; // Dynamic component since it relies on user session
 
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         title: `${matchedMat.title} - KonsultanAI`,
         description: shortDesc,
-        url: `https://konsultan-ai.com/learning/material/${decodedSlug}`,
+        url: `${SITE_URL}/learning/material/${decodedSlug}`,
       }
     };
   } catch {

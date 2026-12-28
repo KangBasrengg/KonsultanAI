@@ -2,12 +2,13 @@ import { MetadataRoute } from 'next'
 import { createClient } from '@supabase/supabase-js'
 import { templates } from '@/lib/templates-data'
 import { POLITIK_CATEGORY_ID, toNewsSlug } from '@/lib/political-news'
+import { SITE_URL } from '@/lib/site'
 
 const supabaseAdminKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://konsultan-ai.com'
+  const baseUrl = SITE_URL
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

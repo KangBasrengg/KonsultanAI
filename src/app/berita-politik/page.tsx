@@ -8,6 +8,7 @@ import {
   extractNewsTag,
   extractNewsExcerpt,
 } from "@/lib/political-news";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Berita & Wawasan Politik Indonesia | KonsultanAI",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Berita & Wawasan Politik Terkini | KonsultanAI",
     description: "Analisis hukum tata negara dan kebijakan publik terupdate di Indonesia.",
-    url: "https://konsultan-ai.com/berita-politik",
+    url: `${SITE_URL}/berita-politik`,
   },
 };
 

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { createClient } from '@supabase/supabase-js';
+import { SITE_URL, SITE_HOST } from '@/lib/site';
 
 // JagoanHosting SMTP transporter (same config as payment-proof route)
 const transporter = nodemailer.createTransport({
@@ -69,7 +70,7 @@ export async function POST(request: Request) {
             </h2>
             
             <p style="color: #c0c8d4; line-height: 1.7; font-size: 15px; margin-bottom: 24px;">
-              Terima kasih telah mendaftar di <strong style="color: #d4af37;">konsultan-ai.com</strong>. 
+              Terima kasih telah mendaftar di <strong style="color: #d4af37;">${SITE_HOST}</strong>. 
               Kami sangat senang Anda bergabung bersama kami!
             </p>
 
@@ -102,7 +103,7 @@ export async function POST(request: Request) {
 
             <!-- CTA Button -->
             <div style="text-align: center; margin-bottom: 32px;">
-              <a href="https://konsultan-ai.com/intake" 
+              <a href="${SITE_URL}/intake" 
                  style="display: inline-block; background: linear-gradient(135deg, #d4af37, #b8941f); color: #0a1628; padding: 16px 40px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; letter-spacing: 0.3px;">
                 Mulai Konsultasi Pertama Anda →
               </a>
@@ -125,11 +126,11 @@ export async function POST(request: Request) {
               © ${new Date().getFullYear()} KonsultanAI — Asisten Hukum AI Indonesia
             </p>
             <p style="margin: 0; font-size: 11px; color: #4a5568;">
-              <a href="https://konsultan-ai.com" style="color: #d4af37; text-decoration: none;">konsultan-ai.com</a> 
+              <a href="${SITE_URL}" style="color: #d4af37; text-decoration: none;">${SITE_HOST}</a> 
               &nbsp;|&nbsp; 
-              <a href="https://konsultan-ai.com/privacy-policy" style="color: #4a5568; text-decoration: none;">Privacy Policy</a>
+              <a href="${SITE_URL}/privacy-policy" style="color: #4a5568; text-decoration: none;">Privacy Policy</a>
               &nbsp;|&nbsp;
-              <a href="https://konsultan-ai.com/terms-of-service" style="color: #4a5568; text-decoration: none;">Terms of Service</a>
+              <a href="${SITE_URL}/terms-of-service" style="color: #4a5568; text-decoration: none;">Terms of Service</a>
             </p>
           </div>
         </div>
