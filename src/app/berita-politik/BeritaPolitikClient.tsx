@@ -17,6 +17,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 export interface PoliticalNewsItem {
   id: string;
@@ -41,6 +42,7 @@ const CATEGORIES = [
 ];
 
 export default function BeritaPolitikClient({ initialNews }: Props) {
+  const { profile } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Semua");
   const [isSyncing, setIsSyncing] = useState(false);
@@ -66,7 +68,8 @@ export default function BeritaPolitikClient({ initialNews }: Props) {
     setIsSyncing(true);
     setSyncMessage("");
     try {
-      const res = await fetch("/api/cron/political-news?secret=konsultanai_cron_2026", {
+      const res = await fetch("/api/cron/political-news", {
+        method: "POST",
         cache: "no-store",
       });
       const text = await res.text();
@@ -131,15 +134,17 @@ export default function BeritaPolitikClient({ initialNews }: Props) {
                 <Clock className="w-3.5 h-3.5 text-gold" />
                 Update Otomatis: Tiap 00:00 WIB (Gemini 3.5 Flash-Lite)
               </span>
-              <button
-                onClick={handleManualSync}
-                disabled={isSyncing}
-                className="flex items-center gap-1 text-gold hover:underline disabled:opacity-50"
-                title="Tarik berita terbaru sekarang"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-                <span>{isSyncing ? "Menarik..." : "Sinkronkan"}</span>
-              </button>
+              {profile?.role === "admin" && (
+                <button
+                  onClick={handleManualSync}
+                  disabled={isSyncing}
+                  className="flex items-center gap-1 text-gold hover:underline disabled:opacity-50"
+                  title="Tarik berita terbaru sekarang"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+                  <span>{isSyncing ? "Menarik..." : "Sinkronkan"}</span>
+                </button>
+              )}
             </div>
 
             {syncMessage && (

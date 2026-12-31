@@ -102,18 +102,15 @@ Direktori advokat terverifikasi dengan profil, spesialisasi, pemesanan sesi, dan
    ```
 4. Buka [http://localhost:3000](http://localhost:3000).
 
-## Deploy ke cPanel (Node.js App)
+## Deploy ke Vercel
 
-Proyek memakai `output: "standalone"`, sehingga hasil build bisa dijalankan dengan `server.js` di menu Setup Node.js App.
+Situs berjalan di Vercel. Setiap push ke `main` otomatis di-deploy ke produksi, dan branch lain mendapat alamat preview.
 
-1. Isi variabel `NEXT_PUBLIC_*` sebelum build, karena nilainya tertanam saat build.
-2. Jalankan build:
-   ```bash
-   npm run build
-   ```
-3. Salin `.next/static` ke `.next/standalone/.next/static` dan `public` ke `.next/standalone/public`, lalu kemas isi `.next/standalone` menjadi `.tar.gz`.
-4. Upload dan ekstrak di folder aplikasi cPanel. Pakai Node.js 20 atau lebih baru dengan startup file `server.js`.
-5. Isi variabel server (service role key, Gemini, Midtrans, SMTP) di menu Setup Node.js App. Jangan simpan di file yang ikut diunggah.
+1. Isi semua variabel pada tabel di atas di **Project Settings → Environment Variables**, lalu deploy ulang.
+2. `NEXT_PUBLIC_SITE_URL` bersifat opsional. Isi jika memakai domain sendiri; bawaannya `https://konsultan-ai.vercel.app`.
+3. Di Supabase, **Authentication → URL Configuration**, isi Site URL dengan alamat situs dan tambahkan `https://konsultan-ai.vercel.app/**` ke Redirect URLs.
+4. Di Midtrans, arahkan URL notifikasi ke `https://konsultan-ai.vercel.app/api/webhook/midtrans`.
+5. Berita politik ditarik tiap hari sekitar 00.00 WIB oleh Vercel Cron (`vercel.json`). `CRON_SECRET` wajib diisi; tanpa itu cron ditolak.
 
 ## SEO
 

@@ -3,15 +3,30 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { revalidatePath } from "next/cache";
 import dns from "node:dns";
 import { ipv4Fetch, ipv4FetchWithRetry } from "@/lib/ipv4-fetch";
+import { createClient as createSessionClient } from "@/lib/supabase/server";
 
 try {
   dns.setDefaultResultOrder("ipv4first");
 } catch (e) {}
 
 export const dynamic = "force-dynamic";
+// Pembuatan artikel oleh AI bisa memakan lebih dari satu menit.
+export const maxDuration = 120;
 
 const POLITIK_CATEGORY_ID = "c1200000-0000-0000-0000-000000000012";
-const CRON_SECRET = process.env.CRON_SECRET || "konsultanai_cron_2026";
+
+// Yang boleh memicu: Vercel Cron (header "Authorization: Bearer <CRON_SECRET>") atau admin yang login.
+// Tanpa CRON_SECRET di environment, jalur cron ditolak; jangan beri nilai bawaan karena repo ini publik.
+async function isAuthorizedRequest(req: Request) {
+  const cronSecret = process.env.CRON_SECRET;
+  if (cronSecret && req.headers.get("authorization") === `Bearer ${cronSecret}`) return true;
+
+  const session = await createSessionClient();
+  const { data: { user } } = await session.auth.getUser();
+  if (!user) return false;
+  const { data: profile } = await session.from("users").select("role").eq("id", user.id).single();
+  return profile?.role === "admin";
+}
 
 function getSupabaseAdmin() {
   let url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -51,17 +66,7 @@ export async function POST(req: Request) {
 
 async function handleFetchNews(req: Request) {
   try {
-    const url = new URL(req.url);
-    const secret = url.searchParams.get("secret") || req.headers.get("x-cron-secret") || "";
-
-    const authHeader = req.headers.get("authorization") || "";
-    const isAuthorized =
-      secret === CRON_SECRET ||
-      authHeader === `Bearer ${CRON_SECRET}` ||
-      url.hostname === "localhost" ||
-      url.hostname === "127.0.0.1";
-
-    if (!isAuthorized && process.env.NODE_ENV === "production") {
+    if (!(await isAuthorizedRequest(req))) {
       return Response.json({ success: false, error: "Unauthorized cron access" }, { status: 401 });
     }
 
