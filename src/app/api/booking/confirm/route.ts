@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { createClient as createAdminClient } from "@supabase/supabase-js";
 import midtransClient from "midtrans-client";
 
 // POST: Confirm payment & create consultation room
@@ -108,10 +109,16 @@ export async function POST(request: Request) {
     if (roomErr) throw roomErr;
 
     // 4. Update advocate balance atomically (prevents race condition with concurrent bookings)
-    await supabase.rpc("add_advocate_earning", {
+    // Memakai service role: fungsi ini tidak boleh dipanggil dari sesi pengguna.
+    const supabaseAdmin = createAdminClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!
+    );
+    const { error: earningErr } = await supabaseAdmin.rpc("add_advocate_earning", {
       p_advocate_id: booking.advocate_id,
       p_amount: booking.advocate_earning
     });
+    if (earningErr) console.error("[Booking Confirm] Failed to add advocate earning:", earningErr);
 
     // 5. Send initial system message
     // Get advocate's user_id for sender
