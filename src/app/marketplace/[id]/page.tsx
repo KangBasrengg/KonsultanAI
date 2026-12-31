@@ -9,6 +9,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ScrollFadeIn from "@/components/ui/ScrollFadeIn";
 import QRISPaymentModal from "@/components/payment/QRISPaymentModal";
+import { PAYMENTS_DISABLED_MESSAGE, PAYMENTS_ENABLED } from "@/lib/site";
 
 export default function AdvocateDetailPage() {
   const { id } = useParams();
@@ -238,6 +239,10 @@ export default function AdvocateDetailPage() {
                 {isOwnProfile ? (
                   <div className="w-full bg-putih/5 border border-putih/20 text-putih/50 text-center font-medium py-4 px-6 rounded-2xl">
                     Ini adalah profil Anda sendiri
+                  </div>
+                ) : !PAYMENTS_ENABLED ? (
+                  <div className="w-full bg-gold/10 border border-gold/40 text-putih text-center text-sm py-4 px-6 rounded-2xl">
+                    {PAYMENTS_DISABLED_MESSAGE}
                   </div>
                 ) : (
                   <button

@@ -1,11 +1,16 @@
 import { NextResponse } from 'next/server';
 import midtransClient from 'midtrans-client';
 import { createClient } from '@/lib/supabase/server';
+import { PAYMENTS_DISABLED_MESSAGE, PAYMENTS_ENABLED } from '@/lib/site';
 import { getPlanPrice } from '@/lib/pricing';
 
 // We instantiate snap inside the handler to ensure env vars are loaded.
 
 export async function POST(request: Request) {
+  if (!PAYMENTS_ENABLED) {
+    return NextResponse.json({ error: PAYMENTS_DISABLED_MESSAGE }, { status: 503 });
+  }
+
   try {
     // Verify authentication
     const supabase = await createClient();

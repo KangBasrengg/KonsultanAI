@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
 import midtransClient from "midtrans-client";
 import { createClient } from "@/lib/supabase/server";
+import { PAYMENTS_DISABLED_MESSAGE, PAYMENTS_ENABLED } from "@/lib/site";
 
 // POST: Activate listing (pay Rp50.000 for 30 days)
 export async function POST(request: Request) {
+  if (!PAYMENTS_ENABLED) {
+    return NextResponse.json({ error: PAYMENTS_DISABLED_MESSAGE }, { status: 503 });
+  }
+
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();

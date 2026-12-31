@@ -3,7 +3,7 @@
 import { Heart, Globe } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { HOODTECH_URL } from "@/lib/site";
+import { HOODTECH_URL, IS_DEMO } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -22,6 +22,11 @@ export default function Footer() {
             <p className="text-putih/60 text-xs leading-relaxed mt-2">
               Layanan legal admin untuk usaha di Indonesia, dari pendirian badan usaha, perizinan, sampai ekspor-impor. Dilengkapi asisten AI untuk pertanyaan hukum sehari-hari.
             </p>
+            {IS_DEMO && (
+              <p className="text-gold/90 text-xs leading-relaxed">
+                Situs ini adalah versi demo untuk uji coba dan belum merupakan layanan resmi.
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap md:flex-nowrap gap-12 md:gap-16 lg:gap-24">

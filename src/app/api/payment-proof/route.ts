@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { createClient } from '@/lib/supabase/server';
-import { SITE_URL } from '@/lib/site';
+import { PAYMENTS_DISABLED_MESSAGE, PAYMENTS_ENABLED, SITE_URL } from '@/lib/site';
 
 // JagoanHosting SMTP transporter
 const transporter = nodemailer.createTransport({
@@ -15,6 +15,10 @@ const transporter = nodemailer.createTransport({
 });
 
 export async function POST(request: Request) {
+  if (!PAYMENTS_ENABLED) {
+    return NextResponse.json({ error: PAYMENTS_DISABLED_MESSAGE }, { status: 503 });
+  }
+
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();

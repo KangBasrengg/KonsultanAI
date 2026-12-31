@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import LoadingScreen from "@/components/auth/LoadingScreen";
 import Script from "next/script";
 import { getPlanPrice } from "@/lib/pricing";
+import { PAYMENTS_DISABLED_MESSAGE, PAYMENTS_ENABLED } from "@/lib/site";
 
 function CheckoutContent() {
   const { user, isVerifying } = useAuth();
@@ -186,9 +187,14 @@ function CheckoutContent() {
               </div>
             </div>
 
+            {!PAYMENTS_ENABLED && (
+              <p className="mb-4 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-putih">
+                {PAYMENTS_DISABLED_MESSAGE}
+              </p>
+            )}
             <button
               onClick={handlePayment}
-              disabled={isPaying || total === 0}
+              disabled={!PAYMENTS_ENABLED || isPaying || total === 0}
               className="w-full bg-gold text-navy font-bold py-4 rounded-xl hover:bg-gold-light transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(212,175,55,0.2)] disabled:opacity-50"
             >
               {isPaying ? (
@@ -232,13 +238,15 @@ function CheckoutContent() {
 export default function CheckoutPage() {
   return (
     <>
-      <Script
-        src={process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY?.startsWith('SB-')
-          ? "https://app.sandbox.midtrans.com/snap/snap.js"
-          : "https://app.midtrans.com/snap/snap.js"}
-        data-client-key={process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY}
-        strategy="lazyOnload"
-      />
+      {PAYMENTS_ENABLED && (
+        <Script
+          src={process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY?.startsWith('SB-')
+            ? "https://app.sandbox.midtrans.com/snap/snap.js"
+            : "https://app.midtrans.com/snap/snap.js"}
+          data-client-key={process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY}
+          strategy="lazyOnload"
+        />
+      )}
       <Suspense fallback={<LoadingScreen />}>
         <CheckoutContent />
       </Suspense>

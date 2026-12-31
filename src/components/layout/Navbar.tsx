@@ -6,6 +6,7 @@ import { Menu, X, LogIn, Shield, Scale, LogOut, User, Users, ChevronDown, Settin
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { IS_DEMO } from "@/lib/site";
 
 import Image from "next/image";
 
@@ -54,8 +55,15 @@ export default function Navbar() {
           <div className="relative w-11 h-11 group-hover:scale-105 transition-transform bg-navy-light border border-putih/20 rounded-xl shadow-md overflow-hidden" suppressHydrationWarning>
             <Image src="/images/logo-128.webp" alt="KonsultanAI Logo" fill sizes="44px" priority className="object-cover" suppressHydrationWarning />
           </div>
-          <span className="hidden md:inline-block font-display font-semibold text-xl md:text-2xl text-putih dark:text-putih [font-synthesis:none]">
-            Konsultan<span className="text-gold">AI</span>
+          <span className="flex items-center gap-2 md:flex-col md:items-start md:gap-0.5 lg:flex-row lg:items-center lg:gap-2">
+            <span className="hidden md:inline-block font-display font-semibold text-xl md:text-2xl text-putih dark:text-putih [font-synthesis:none]">
+              Konsultan<span className="text-gold">AI</span>
+            </span>
+            {IS_DEMO && (
+              <span className="whitespace-nowrap rounded-md border border-gold/50 px-2 py-0.5 text-xs font-medium text-gold">
+                Versi demo
+              </span>
+            )}
           </span>
         </Link>
 

@@ -7,6 +7,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { useRouter } from "next/navigation";
 import { useState, useRef } from "react";
 import { PLANS } from "@/lib/pricing";
+import { PAYMENTS_DISABLED_MESSAGE, PAYMENTS_ENABLED } from "@/lib/site";
 
 export default function PricingSection() {
   const { user, openAuthModal } = useAuth();
@@ -36,6 +37,11 @@ export default function PricingSection() {
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-2xl md:text-4xl font-bold mb-4 text-putih">Paket <span className="text-gold">Asisten Hukum AI</span></h2>
           <p className="text-putih/60 text-sm md:text-base mb-8">Untuk tanya jawab hukum dengan AI. Biaya layanan legal admin dihitung terpisah sesuai berkas Anda.</p>
+          {!PAYMENTS_ENABLED && (
+            <p className="mb-8 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-putih">
+              {PAYMENTS_DISABLED_MESSAGE} Harga di bawah hanya contoh.
+            </p>
+          )}
           
           {/* Billing Toggle */}
           <div className="flex items-center justify-center gap-4">
@@ -152,6 +158,7 @@ export default function PricingSection() {
 
               {plan.cta === "Berlangganan" || plan.cta === "Beli Kuota" ? (
                 <button
+                  disabled={!PAYMENTS_ENABLED}
                   onClick={() => {
                     if (!user) {
                       openAuthModal("login");
@@ -160,12 +167,12 @@ export default function PricingSection() {
                       router.push(`/checkout?plan=${encodeURIComponent(finalPlanName)}&cycle=${isAnnual ? "annual" : "monthly"}`);
                     }
                   }}
-                  className={`w-full py-3 rounded-xl font-bold transition-all mt-auto ${plan.highlight
+                  className={`w-full py-3 rounded-xl font-bold transition-all mt-auto disabled:opacity-50 disabled:cursor-not-allowed ${plan.highlight
                       ? "bg-gold text-navy hover:bg-gold-light"
                       : "bg-navy-light text-putih border border-putih/20 hover:bg-putih/10"
                     }`}
                 >
-                  {plan.cta}
+                  {PAYMENTS_ENABLED ? plan.cta : "Belum tersedia"}
                 </button>
               ) : (
                 <Link href={plan.name === "Enterprise" ? "mailto:muhammadnuril155@gmail.com?subject=Tertarik%20Paket%20Enterprise%20KonsultanAI" : "/konsultasi"} className="mt-auto">
